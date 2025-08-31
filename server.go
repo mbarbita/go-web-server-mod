@@ -1,4 +1,4 @@
-package gowebservermod
+package server
 
 import (
 	"errors"
