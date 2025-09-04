@@ -55,7 +55,6 @@ func InitAndRun() {
 			err := http.ListenAndServeTLS(
 				addr, DefaultServerCfg.CRTFile, DefaultServerCfg.KeyFile, nil)
 			if err != nil {
-				// panic("ListenAndServeTLS: " + err.Error())
 				log.Println("ListenAndServeTLS:", err)
 			}
 			log.Println("TLS server terminated.")
@@ -89,9 +88,6 @@ func serverIndex(w http.ResponseWriter, r *http.Request) {
 		log.Println("execute template error:", err)
 		http.Error(w, http.StatusText(http.StatusInternalServerError)+"\n\nTry later.",
 			http.StatusInternalServerError)
-		// Reloading templates online after fixing them resume the server functionality.
-		// todo: maybe a vulnerability, will see
-		HtmlTemplate = template.Must(template.ParseGlob(DefaultServerCfg.TemplatePath))
 		return
 	}
 }
