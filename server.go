@@ -45,9 +45,7 @@ func InitAndRun() {
 	var wg sync.WaitGroup
 
 	// Handlers
-	// Handles only /
-	http.HandleFunc("/{$}", index)
-	http.HandleFunc("/home.html", home)
+	http.HandleFunc("/{$}", serverIndex) // Handles only /
 
 	//TLS server
 	if DefaultServerCfg.TLSEnabled {
@@ -85,11 +83,7 @@ func InitAndRun() {
 	log.Println("Servers terminated or not started.")
 }
 
-func home(w http.ResponseWriter, r *http.Request) {
-	http.Redirect(w, r, "/index.html", http.StatusSeeOther)
-}
-
-func index(w http.ResponseWriter, r *http.Request) {
+func serverIndex(w http.ResponseWriter, r *http.Request) {
 	err := HtmlTemplate.ExecuteTemplate(w, DefaultServerCfg.TemplateFile, TemplateData)
 	if err != nil {
 		log.Println("execute template error:", err)
