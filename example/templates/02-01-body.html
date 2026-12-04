@@ -1,0 +1,33 @@
+{{template "00-00-01-nav.html" .}}
+<div class="container-fluid">
+  <h1>Downloads</h1>
+  <p>Here you can find the latest versions of our software and documentation.</p>
+</div>
+<div class="container-fluid">
+  <a class="btn-outline theme-primary" href="/download.html/" role="button">download</a>
+  {{range .DirList}}
+  <a class="btn-outline theme-primary" href="{{.Name}}" role="button">{{.Name}}</a> {{end}}
+</div>
+<div class="container-fluid">
+  <div class="row mt-1">
+    <div class="col">
+      <p class="border border-1 border-primary p-1">Files in: {{.ReqURL}}</p>
+    </div>
+  </div>
+  {{if .NoFiles}}
+  <!-- <ol class="list-group list-group-numbered"> -->
+    {{range .FList}}
+    <!-- <li class="list-group-item"> -->
+      <div class="row row-cols-auto mb-1">
+        <div class="col"><a class="btn-outline theme-primary btn-sm" href="{{.Dir}}/{{.Name}}" role="button"
+            download>DL</a></div>
+        <div class="col"><a class="btn btn-outline-primary btn-sm" href="{{.Dir}}/{{.Name}}" role="button">
+            {{.Name}}</a></div>
+      </div>
+    <!-- </li> -->
+    {{end}}
+  <!-- </ol> -->
+  {{else}}<p class="bg-warning">No files found</p>
+  {{end}}
+</div>
+{{template "00-00-01-body.html" .}}

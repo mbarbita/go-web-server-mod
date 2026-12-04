@@ -75,7 +75,7 @@ func InitAndRun() {
 			addr := strings.Join([]string{DefaultServerCfg.IP, ":", DefaultServerCfg.Port}, "")
 			if DefaultServerCfg.IP == "" {
 				addr = strings.Join([]string{":", DefaultServerCfg.Port}, "")
-				log.Println("server: server listening on ANY machine IP!\n")
+				log.Println("server: server listening on ANY machine IP!")
 				log.Printf("server: http://localhost:%s\n", DefaultServerCfg.Port)
 			} else {
 				log.Printf("server: http server: http://%s\n", addr)
