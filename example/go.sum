@@ -1,2 +1,4 @@
+github.com/mbarbita/go-cfgutils v0.4.0 h1:gKYJX4o6si0J26n/Yje/Ruqs7b+AKNEIiWuu/jYpboc=
+github.com/mbarbita/go-cfgutils v0.4.0/go.mod h1:U6hUNq49/pKVZaA5hrAshI4o8tmNxAuIOMy3DZjVapg=
 github.com/mbarbita/go-web-server-mod v0.6.0 h1:bBjxHWCGfnp06vBeWVSKyA+TCfz+s+l0sWJhWGT4dDs=
 github.com/mbarbita/go-web-server-mod v0.6.0/go.mod h1:TGG5Ai16WDSjWuFZcBCZwC0kpcDkT3yxGgkenQiT5aw=

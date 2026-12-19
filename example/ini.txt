@@ -1,0 +1,5 @@
+# ip: localhost or x.x.x.x or "" for all ip
+IP = localhost
+
+# landing page:
+# index = 02-download.html

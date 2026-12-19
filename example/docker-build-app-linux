@@ -1,0 +1,7 @@
+docker run -it --rm -v $PWD:/usr/src/server -w /usr/src/server golang /bin/bash
+for GOOS in darwin linux; do
+   for GOARCH in 386 amd64; do
+     export GOOS GOARCH
+     go build -v -o example-$GOOS-$GOARCH
+   done
+ done

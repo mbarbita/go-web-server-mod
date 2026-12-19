@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"text/template"
 
+	cfgutils "github.com/mbarbita/go-cfgutils"
 	server "github.com/mbarbita/go-web-server-mod"
 )
 
@@ -20,6 +21,7 @@ type FileElem struct {
 var (
 	htmlTemplate  *template.Template
 	dirListGlobal = make([]FileElem, 0)
+	fileCfg       = cfgutils.ReadCfgFile("ini.txt", true)
 )
 
 func main() {
@@ -33,11 +35,16 @@ func main() {
 	// Enable http server
 	server.DefaultServerCfg.HTTPEnabled = true
 
-	server.DefaultServerCfg.IP = ""
+	server.DefaultServerCfg.IP = fileCfg["IP"]
 	// server.DefaultServerCfg.IPTLS = server.DefaultServerCfg.IP
 
+	// server.DefaultServerCfg.TemplateFile = fileCfg["index"]
+	
 	htmlTemplate = template.Must(template.ParseGlob("templates/*.*"))
 	readDlDirStruct()
+	
+
+	// http.HandleFunc("/", index)
 
 	// Add handler for /example
 	http.HandleFunc("/example", example)
@@ -59,6 +66,10 @@ func main() {
 	// Run:
 	server.InitAndRun()
 }
+
+// func index(w http.ResponseWriter, r *http.Request) {
+// 	http.Redirect(w, r, "/download.html", http.StatusSeeOther)
+// }
 
 // add func for /example
 func example(w http.ResponseWriter, r *http.Request) {
